@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: car-rental-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - ./storage:/var/www/storage
+    ports:
+      - "8080:80"
+    networks:
+      - mysql_default
+    environment:
+      - DB_HOST=mysql-db
+      - DB_DATABASE=car_rental
+      - DB_USERNAME=root
+      - DB_PASSWORD=root123
+
+networks:
+  mysql_default:
+    external: true
